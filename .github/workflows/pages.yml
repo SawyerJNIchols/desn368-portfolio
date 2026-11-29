@@ -7,6 +7,11 @@
 # the owner about it (tested November 18, 2026). With it, that one run is skipped.
 #
 # Every later run fails until Pages is switched on: Settings, then Pages, then Source: GitHub Actions.
+#
+# Changed November 28, 2026: the one "deploy" job is now two jobs, "build" and "deploy". In a single job, the
+# deploy step sometimes asked GitHub for the uploaded site a fraction of a second before GitHub listed it, and
+# the run failed with: No artifacts named "github-pages" were found (actions/deploy-pages issue 451).
+# Nothing else changed: same actions, same versions. The "if" moved to "build", which "deploy" waits on.
 name: Deploy static content to Pages
 
 on:
@@ -30,12 +35,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
+  # Packs the repository up as the site
+  build:
     if: github.event.head_commit.message != 'Initial commit'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,6 +49,15 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+
+  # Publishes what "build" packed up. It waits for "build" to finish, and is skipped when "build" is skipped.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
