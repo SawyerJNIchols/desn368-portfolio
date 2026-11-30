@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Get in Touch · form workshop
+   Type, color and sizes come from the Styles page in Figma, and the form
+   matches the "Contact tile" in the Mobile and Desktop frames.
+   Built mobile first. One breakpoint at 640px.
+   ========================================================================== */
+
+/* Fonts: Arapey for headings, Kumbh Sans for everything else */
+@import url("https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Kumbh+Sans:wght@400;500&display=swap");
+
+:root {
+  --color-background: #FFFFFF;
+  --color-text: #111111;
+  --color-accent: #A84A1F;
+  --color-secondary: #F1F0EC;
+  --color-success: #2A7548;
+
+  --font-heading: "Arapey", Georgia, serif;
+  --font-body: "Kumbh Sans", Arial, sans-serif;
+
+  --size-h1: 40px;
+  --size-body: 16px;
+  --size-label: 16px;
+
+  --radius-tile: 24px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+}
+
+main {
+  width: min(100% - 40px, 592px);
+  margin-inline: auto;
+  padding-block: 48px 56px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: var(--size-h1);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--radius-tile);
+  background: var(--color-secondary);
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+label {
+  font-size: var(--size-label);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-field);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+
+input {
+  height: 52px;
+}
+
+textarea {
+  height: 140px;
+  min-height: 140px;
+  padding-block: 14px;
+  resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+button {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-background);
+  font: inherit;
+  font-size: var(--size-label);
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:hover,
+  button:focus-visible {
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --size-h1: 64px;
+    --size-body: 18px;
+    --radius-tile: 32px;
+  }
+
+  main {
+    padding-block: 96px;
+  }
+
+  h1 {
+    margin-bottom: 32px;
+  }
+
+  form {
+    padding: 56px;
+  }
+}
