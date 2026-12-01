@@ -506,3 +506,85 @@ textarea:focus-visible {
     padding-top: 32px;
   }
 }
+/* ==========================================================================
+   Reflection page (reflection.html)
+   Uses the same header, footer, colors and fonts as the homepage.
+   ========================================================================== */
+
+.reflection-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 48px 32px;
+}
+
+.reflection-label {
+  font-size: var(--size-small);
+  line-height: 1.5;
+}
+
+.back-link {
+  color: var(--color-accent);
+  font-size: var(--size-label);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.back-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The five prompts: a ruled list, like the services */
+.reflection-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 28px;
+  border-top: 1px solid var(--color-text);
+}
+
+.prompt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The question sits in a gray tile so it reads apart from the answer */
+.prompt-question {
+  padding: 16px 20px;
+  border-radius: var(--radius-field);
+  background: var(--color-secondary);
+}
+
+/* Keep answers at a comfortable reading width */
+.prompt p {
+  max-width: 680px;
+}
+
+@media (min-width: 640px) {
+  .reflection-intro {
+    padding-block: 96px 48px;
+  }
+
+  /* Heading on the left, question and answer on the right */
+  .prompt {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+    padding-block: 40px;
+  }
+
+  .prompt h2 {
+    flex: 0 0 30%;
+  }
+
+  .prompt-body {
+    flex: 1;
+  }
+}
