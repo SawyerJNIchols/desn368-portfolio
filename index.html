@@ -7,132 +7,128 @@
     <meta name="description" content="Photography shoots, marketing graphics and illustration by Sawyer Nichols, a design student at Eastern Washington University.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Kumbh+Sans:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/portfolio.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Arapey&family=Kumbh+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body id="top">
 
+    <!-- Header: floating pill navigation -->
     <header class="header">
-        <a class="name" href="#top">Sawyer Nichols</a>
-        <nav aria-label="Sections">
-            <ul class="nav">
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <nav class="nav" aria-label="Sections">
+            <a class="nav-mark" href="#top" aria-label="Sawyer Nichols, back to top">SN</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
+    <!-- The frame: thin vertical lines down each side, a line between sections -->
+    <div class="frame">
     <main>
 
-        <section class="hero">
-            <ul class="tags">
-                <li class="tag">Photography</li>
-                <li class="tag">Marketing graphics</li>
-                <li class="tag">Illustration</li>
-            </ul>
-            <h1>I make marketing graphics for <em>any brand</em>.</h1>
-            <p class="lead">Photography shoots, marketing graphics and illustration, made by a design student at Eastern Washington University.</p>
-            <a class="button" href="#work">Explore</a>
-        </section>
-
-        <section class="about" id="about">
-            <div class="tile about-tile">
-                <div class="bio">
-                    <h2>About</h2>
-                    <p>Hello I’m Sawyer, a student studying Visual Communications Design at Eastern Washington University. I currently work at EWU as a Graphics Assistant where I focus on helping others print and making graphics for the University.</p>
-                    <p>I spend my off-hours Hiking, trail running, and documenting the world through photography.</p>
+        <!-- Hero and About, together in one big box -->
+        <section class="intro" id="about">
+            <div class="intro-grid">
+                <div class="box about-box">
+                    <p class="eyebrow">Sawyer Nichols</p>
+                    <h1>I make marketing graphics for any brand.</h1>
+                    <p class="lead">Photography shoots, marketing graphics and illustration, made by a design student at Eastern Washington University.</p>
+                    <div class="bio">
+                        <p>Hello I’m Sawyer, a student studying Visual Communications Design at Eastern Washington University. I currently work at EWU as a Graphics Assistant where I focus on helping others print and making graphics for the University.</p>
+                        <p>I spend my off-hours Hiking, trail running, and documenting the world through photography.</p>
+                    </div>
+                    <a class="button" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
                 </div>
-                <img class="portrait" src="./images/sawyer.jpg" alt="Sawyer Nichols standing with arms crossed in a brick walkway" width="800" height="920">
+                <div class="box portrait-box">
+                    <img src="images/sawyer.jpg" alt="Sawyer Nichols standing with arms crossed in a brick walkway" width="800" height="920">
+                </div>
             </div>
+
+            <!-- Experience: one quiet line under the About box -->
+            <p class="experience">Graphics Assistant at Eastern Washington University. Studying Visual Communications Design. Photography, marketing graphics and illustration.</p>
         </section>
 
+        <!-- Services -->
         <section class="services" id="services">
-            <h2>Services</h2>
-            <ol class="service-list">
+            <h2 class="section-label">Services</h2>
+            <ul class="service-list">
                 <li class="service">
-                    <span class="service-number">01</span>
                     <h3>Photography shoots</h3>
                     <p>Portraits, products and places, photographed for your brand.</p>
                 </li>
                 <li class="service">
-                    <span class="service-number">02</span>
                     <h3>Marketing graphics</h3>
                     <p>Ads, social posts and print pieces that look like they belong together.</p>
                 </li>
                 <li class="service">
-                    <span class="service-number">03</span>
                     <h3>Illustration</h3>
                     <p>Custom drawings for posters, packaging and campaigns.</p>
                 </li>
-            </ol>
+            </ul>
         </section>
 
+        <!-- Work: mixed-width tiles, with the title and tags inside each image -->
         <section class="work" id="work">
-            <h2>Work</h2>
+            <h2 class="section-label">Work</h2>
             <div class="work-grid">
-                <article class="work-card">
-                    <div class="work-image">
-                        <img src="./images/Recipe.png" alt="Screenshot of the Kicked-Up Portuguese Bifana recipe page, with a photo of the pork sandwich beside the recipe text">
-                        <span class="tag tag-solid">Course project</span>
-                    </div>
-                    <div class="work-text">
-                        <h3>Recipe</h3>
-                        <p>A one-page recipe, built in HTML and CSS.</p>
-                        <ul>
-                            <li><a href="projects/recipe/">View project</a></li>
-                        </ul>
-                    </div>
+
+                <article class="work-card work-card-wide">
+                    <a class="work-tile" href="projects/recipe/">
+                        <img src="images/Recipe.png" alt="Screenshot of the Kicked-Up Portuguese Bifana recipe page, with a photo of the pork sandwich beside the recipe text">
+                        <div class="work-tags">
+                            <h3 class="tag tag-name">Recipe</h3>
+                            <span class="tag tag-dark">Course project</span>
+                            <span class="tag tag-dark">HTML &amp; CSS</span>
+                        </div>
+                        <span class="work-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <p class="work-desc">A one-page recipe, built in HTML and CSS.</p>
                 </article>
 
                 <article class="work-card">
-                    <div class="work-image">
-                        <img src="./images/Tribute.png" alt="Screenshot of the Lance Reddick tribute page: a black-and-white portrait with his name set across it">
-                        <span class="tag tag-solid">Course project</span>
-                    </div>
-                    <div class="work-text">
-                        <h3>Tribute</h3>
-                        <p>A tribute page, with type and color chosen to suit its subject.</p>
-                        <ul>
-                            <li><a href="projects/tribute/">View project</a></li>
-                        </ul>
-                    </div>
+                    <a class="work-tile" href="projects/tribute/">
+                        <img src="images/Tribute.png" alt="Screenshot of the Lance Reddick tribute page: a black-and-white portrait with his name set across it">
+                        <div class="work-tags">
+                            <h3 class="tag tag-name">Tribute</h3>
+                            <span class="tag tag-dark">Course project</span>
+                        </div>
+                        <span class="work-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <p class="work-desc">A tribute page, with type and color chosen to suit its subject.</p>
                 </article>
 
                 <article class="work-card">
-                    <div class="work-image">
-                        <img src="./images/FieldGuide.png" alt="Screenshot of the Monster Hunter Wilds beginners field guide, opening on The Forbidden Lands section">
-                        <span class="tag tag-solid">Course project</span>
-                    </div>
-                    <div class="work-text">
-                        <h3>Field guide</h3>
-                        <p>A responsive field guide that changes layout at 640px.</p>
-                        <ul>
-                            <li><a href="projects/field-guide/">View project</a></li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="work-card">
-                    <div class="work-image">
+                    <a class="work-tile work-tile-empty" href="https://sawyernichols.org">
                         <span class="placeholder-label">Image: graphics</span>
-                        <span class="tag tag-solid">Service work</span>
-                    </div>
-                    <div class="work-text">
-                        <h3>Graphics</h3>
-                        <p>Print and digital graphics</p>
-                        <ul>
-                            <li><a href="https://sawyernichols.org">View work</a></li>
-                        </ul>
-                    </div>
+                        <div class="work-tags">
+                            <h3 class="tag tag-name">Graphics</h3>
+                            <span class="tag tag-dark">Service work</span>
+                        </div>
+                        <span class="work-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <p class="work-desc">Print and digital graphics.</p>
+                </article>
+
+                <article class="work-card work-card-wide">
+                    <a class="work-tile" href="projects/field-guide/">
+                        <img src="images/FieldGuide.png" alt="Screenshot of the Monster Hunter Wilds beginners field guide, opening on The Forbidden Lands section">
+                        <div class="work-tags">
+                            <h3 class="tag tag-name">Field guide</h3>
+                            <span class="tag tag-dark">Course project</span>
+                            <span class="tag tag-dark">Responsive</span>
+                        </div>
+                        <span class="work-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <p class="work-desc">A responsive field guide that changes layout at 640px.</p>
                 </article>
 
             </div>
         </section>
 
+        <!-- Contact -->
         <section class="contact" id="contact">
-            <div class="tile contact-tile">
+            <div class="box contact-box">
                 <div class="contact-intro">
                     <h2>Get in touch</h2>
                     <p>Tell me about your brand and what you need made.</p>
@@ -156,26 +152,27 @@
                         <textarea id="message" name="message" rows="5" required></textarea>
                     </div>
 
-                    <button class="button" type="submit">Send</button>
+                    <button class="button" type="submit">Send <span aria-hidden="true">→</span></button>
                 </form>
             </div>
         </section>
 
     </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-main">
-                <ul class="footer-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="reflection.html#reflection">Reflection</a></li>
-                </ul>
-                <p class="small">© 2026 Sawyer Nichols</p>
-            </div>
-    </footer>
+        <!-- Footer -->
+        <footer class="footer">
+            <ul class="footer-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+            <p>© 2026 Sawyer Nichols</p>
+            <p class="ai-statement">AI statement: I used Claude, an AI assistant, to help draft this page’s layout in Figma and some of its wording. The bio, photos and project work are my own.</p>
+        </footer>
+
+    </div>
 
 </body>
 </html>
